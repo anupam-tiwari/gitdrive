@@ -2,11 +2,10 @@
 import { auth } from "@/app/lib/auth"; 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { SignOutButton } from "./sign-out-button"; // Import your new button
-import ListRepoUser from "./list-repo-user";
 import CreateRepoUser from "./create-repo-user";
 import { Button } from "@/components/ui/button";
-import Navbar from "@/app/components/navbar";
+import SignOut from "../components/SignOut";
+import NavbarDashboard from "../components/NavbarDashboard";
 
 export default async function DashboardPage() {
     const session = await auth.api.getSession({
@@ -14,23 +13,12 @@ export default async function DashboardPage() {
     });
 
     if (!session) {
-        redirect("/signup");
+        redirect("/");
     }
 
     return (
-        <div>
-            <h1>Welcome, {session.user.name}</h1>
-            {session.user.image && (
-                <img src={session.user.image} alt="Profile" width={50} />
-            )}
-            <p>Email: {session.user.email}</p>
-            {/* Use the client component here */}
-            <SignOutButton />
-            <CreateRepoUser />
-            {/* <ListRepoUser /> */}
-            <Button>Create folder</Button>
-            <Button>file upload</Button>
-            <Button>Folder upload</Button>
+        <div className="flex flex-col h-screen bg-[#f8fafd]">
+            <NavbarDashboard />
         </div>
     );
 }

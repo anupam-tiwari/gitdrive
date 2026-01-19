@@ -1,11 +1,20 @@
-import Link from "next/link";
-import Navbar from "@/app/components/navbar";
+import Navbar from "@/app/components/Navbar";
 import Image from "next/image";
 import main_page_visual_img from "@/public/main_page_visual.webp";
-import { Button } from "@/components/ui/button";
+import { auth } from "@/app/lib/auth"; 
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import SignIn from "@/app/components/SignIn";
 
+export default async function Home() {
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
 
-export default function Home() {
+  if (session) {
+    redirect("/dashboard");
+  }
+
   return (
     <div className="">
       <Navbar />
@@ -14,21 +23,9 @@ export default function Home() {
           <div className="flex flex-col items-start justify-start w-1/3">
             <div className="text-5xl font-bold">Store and share</div>
             <div className="text-5xl font-bold">files online</div>
-            <div className="text-lg text-gray-400 pt-4">AI-powered, secure cloud storage for seamless file sharing and enhanced collaboration.</div>
+            <div className="text-lg text-gray-400 pt-4">  Git-powered, secure cloud storage for seamless file sharing and enhanced collaboration.</div>
             <div className="pt-4">
-              <Button
-                variant="outline"
-                style={{
-                  backgroundColor: "#1a73e8", // Google Blue
-                  color: "white",
-                  borderColor: "#4285F4",
-                  borderRadius: "24px",
-                }}
-              >
-                <Link href="/signup" style={{ color: "white", textDecoration: "none" }}>
-                  Sign in
-                </Link>
-              </Button>
+             <SignIn />
             </div>
 
           </div>

@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from 'next/image'
 
 import logo from '@/public/logo.png'
-import { Button } from "@/components/ui/button";
+import SignIn from "@/app/components/SignIn";
 
 export default function Navbar() {
     return (
@@ -15,19 +15,7 @@ export default function Navbar() {
                     <h1 className="">GitDrive</h1>
                 </div>
                 <div>
-                        <Button 
-                            variant="outline" 
-                            style={{ 
-                                backgroundColor: "#1a73e8", // Google Blue
-                                color: "white",
-                                borderColor: "#4285F4",
-                                borderRadius: "24px",
-                            }}
-                        >
-                            <Link href="/signup" style={{ color: "white", textDecoration: "none" }}>
-                                Sign in
-                            </Link>
-                        </Button>
+                        <SignIn />
                 </div>
             </div>
         </div>
