@@ -2,6 +2,5 @@
 import { createAuthClient } from "better-auth/react";
 
 export const authClient = createAuthClient({
-    // This tells the client where your auth API is located
-    baseURL: process.env.BETTER_AUTH_URL 
+  baseURL: process.env.NEXT_PUBLIC_BETTER_AUTH_URL || (typeof window !== "undefined" ? window.location.origin : "http://localhost:3000"),
 });

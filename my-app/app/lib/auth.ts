@@ -1,12 +1,13 @@
 import { betterAuth } from "better-auth";
 
-console.log("GitHub ID exists:", !!process.env.GITHUB_CLIENT_ID);
-
 export const auth = betterAuth({
-    socialProviders: { 
-        github: { 
-          clientId: process.env.GITHUB_CLIENT_ID as string, 
-          clientSecret: process.env.GITHUB_CLIENT_SECRET as string, 
-        }, 
-      }, 
-})
+  baseURL: process.env.NEXT_PUBLIC_BETTER_AUTH_URL as string,
+  basePath: "/api/auth",
+  socialProviders: {
+    github: {
+      clientId: process.env.NEXT_PUBLIC_GITHUB_CLIENT_ID as string,
+      clientSecret: process.env.GITHUB_CLIENT_SECRET as string,
+      scopes: ["repo", "user:email"]
+    },
+  },
+});
