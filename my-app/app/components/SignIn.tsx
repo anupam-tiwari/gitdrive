@@ -19,6 +19,7 @@ export default function SignIn() {
               color: "white",
               borderColor: "#4285F4",
               borderRadius: "24px",
+              cursor: "pointer",
             }}>Sign in</Button>
         </div>
     );

@@ -10,7 +10,7 @@ export default function SignOut() {
             <Button onClick={() => {
                 authClient.signOut();
                 router.push("/");
-            }} variant="outline" style={{ backgroundColor: "#1a73e8", color: "white", borderColor: "#4285F4", borderRadius: "24px" }}>Sign Out</Button>
+            }} variant="outline" style={{ backgroundColor: "#1a73e8", color: "white", borderColor: "#4285F4", borderRadius: "24px", cursor: "pointer" }}>Sign Out</Button>
         </div>
     );
 }
